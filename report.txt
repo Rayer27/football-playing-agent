@@ -1,0 +1,23 @@
+Name: Pushkar Vikrant Deshmukh Entry No.: 2026JRB2573 || Name: Vraj Nasit  Entry No.: 2026JCS2765
+
+AIL7025 Assignment 3 - Phase 2: Changes to Agent1
+
+1. WHAT THE PHASE-1 RESULTS REVEALED
+The phase-1 agent did well against the Defend+Counter and Anti-Full tactics, beating most of its series. Against the two search-based passing strategies, Slow Passes + Search and Search + Learned Shot Selection, it never won - most matches ended up in a draw, thus our attack was unable to capitalize on possession to score. Against FULL and Deep Search it lost most of the matches, thus our defence was being broken down. Based on the results from the phase-1 replays we identified the problems listed below.
+
+2. DRAWS WITH THE SEARCH-BASED TACTICS: A BLUNT ATTACK
+2.1 Shots were valued incorrectly. The previous agent estimated a shot based on the same approximate interception check applied to passes. In order to fix that problem, we introduced the shot model trained on the shots from our phase-1 replays. This model estimates the probability of scoring based on how favorable positioning of the opponents' keeper and defences is. Goal itself is now valued more, therefore, the agent attempts shots when the opportunity arises rather than recycling the ball.
+2.2 Not enough ways to get around defence. We incorporated the following into the plays: kick and run play (kick and chase the ball), plays into space where there is an opening for the ball towards the teammate, wider through passes and longer dribbling in open space. The baseline teams used the kick-and-run approach against us frequently, while our phase-1 agent never did.
+2.3 Long passes and dribbles were devalued. The evaluation double counted the defender pressure for any move that took a long time, and the agent would always prefer quick plays. Now that this has been sorted out, the agent will also get some reward for passing the ball past the defenders.
+2.4 Plans dropped halfway. The agent re-evaluated its plans on each cycle and sometimes abandoned its multi-touch kick/dribble play halfway. The agent now has more incentive to see a plan through.
+2.5 Lack of forward movements. The teammates will also seek out the offside line position when not holding the ball.
+
+3. LOSSES FROM FULL AND DEEP SEARCH: A BROKEN DEFENSE
+3.1 Tackling the wrong area. In the old defense, the presser assumed that the ball carrier will run straight toward our goal and the wingers running down the touchline were therefore not covered by anyone. In the new defense, the presser predicts the running direction of the carrier, goes goalward along this direction and tries to tackle the ball carrier once he comes close enough.
+3.2 No cover if the press did not succeed. In case the presser could not arrive in time, another player steps in front of our goal now, so less players remain up field.
+3.3 Reckless tackling. The old defender tackled the ball carrier whenever the success probability was high enough, always in one certain direction. Now the decision to tackle is made in the search process. The agent evaluates the tackling directions and considers which side wins the loose ball as well as the cost if the tackle does not succeed.
+3.4 Counter-attack and bad kick-off situation. The last defender stands further back now when the ball is played into our area, passing out of our own third needs a greater safety margin and the kick-offs are restricted to a safe pass to a teammate.
+
+4. OTHER SOLUTIONS AND THE CHANGES WE LEFT IN PLACE
+4.1 Rule changes. The agent does not dribble or keep possession of the ball during a set piece when a second contact is an infraction, and it refuses kicks or tackles resulting in the ball going into our own goal.
+4.2 Left unchanged. The design is kept the same as phase 1: depth-limited expectiminimax with alpha-beta pruning and move ordering, assignment of defensive responsibilities, and opponent representation. This is what beat Defend + Counter and Anti-Full.
